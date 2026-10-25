@@ -1,6 +1,6 @@
 # Abhiram — work & thinking
 
-A buildless, static portfolio for GitHub Pages. HTML, CSS, and JavaScript; local fonts; SVG/canvas visuals; no external runtime, analytics, or backend.
+A buildless, static portfolio for GitHub Pages. HTML, CSS, and JavaScript; local fonts; SVG/canvas visuals; optional private GoatCounter analytics; no backend.
 
 ## Preview
 
@@ -85,16 +85,20 @@ The module uses GoatCounter's documented `/count` protocol, with beacon transpor
 and a detached image fallback. It adds no visible elements, counters, badges, or
 dashboard links, loads no third-party JavaScript, and does not write cookies or
 browser storage. Requests use fixed page/event names, page titles, and the origin
-of an external referring site. URL query strings, fragments, link destinations,
-selected text, and form contents are not included in the payload. GoatCounter
+of an external referring site. Visitor-supplied URL parameters and fragments,
+arbitrary link destinations, selected text, and form contents are excluded. GoatCounter
 still receives standard request information such as IP and browser headers.
 
-The dashboard separates visits from `engagement/...` events. Events indicate a
-résumé download-link click, email/copy-email/LinkedIn/GitHub click, note opening,
-image enlargement, or a 75% scroll milestone. Each distinct event is sent at most
-once per page load. A click is intent, not proof of a completed download or sent
-message; scrolling is a reach signal, not proof that someone read the content.
+Normal page paths record visits; `engagement/...` paths record events, with human
+readable titles for each section, image, note, and important control. Qualified
+views require 1.5 seconds of continuous foreground visibility. Open/click events
+are separate from those views. Résumé and contact links include their placement;
+project navigation includes its origin and destination. Scroll milestones are
+25%, 50%, 75%, and 100%. Each distinct event is sent at most once per page load,
+and GoatCounter may further deduplicate within its visit window. A view or scroll
+milestone is exposure, not proof of reading; a résumé click is download intent.
 No session replay, mouse recording, or detailed time-on-page tracking is added.
+See [the analytics guide](./ANALYTICS.md) for event groups and interpretation.
 
 Keep dashboard access private and the public visitor counter disabled, and leave
 individual-pageview collection disabled. After deploying this change, visit the
